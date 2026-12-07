@@ -668,6 +668,7 @@ function validateQueryParams(queryParams, profile) {
       if (c.lowParam === name || c.highParam === name || c.alias === name)
         return c;
     });
+    if (!column) throw new InvalidParameterException(name, 'profile');
     if (Array.isArray(value)) {
       if (
         column.lowParam === name ||
@@ -676,7 +677,6 @@ function validateQueryParams(queryParams, profile) {
       )
         throw new DuplicateParameterException(name);
     }
-    if (!column) throw new InvalidParameterException(name, 'profile');
   });
 }
 
